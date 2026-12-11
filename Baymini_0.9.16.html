@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Baymini · Little Scroll Hunter</title><style>
-:root{--paper:#eee5db;--ink:#6d5142;--edge:#b99e86;--light:#f8f0e5;--shadow:#b99d85}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif;overscroll-behavior:none}main{max-width:1000px;margin:0 auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}.brand{font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:.02em}.sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stat,button{background:var(--light);border:1px solid var(--edge);border-radius:11px;color:var(--ink);box-shadow:0 2px 0 #c5aa92; padding:8px 13px;font:inherit}.stat{font-weight:600;white-space:nowrap}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active,button.held{transform:translateY(2px);box-shadow:none;background:#dcc6b0}button:focus-visible{outline:2px solid #8e6e52;outline-offset:3px}.stage{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;background:#e8d7c3;box-shadow:0 4px 14px #9a7a5a25}canvas{display:block;width:100%;height:auto;touch-action:none}.dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,520px);padding:12px 15px;background:#faf1e5f5;border:1px solid #a68a73;border-radius:15px;box-shadow:0 5px 15px #674d3926;line-height:1.35;font-size:14px}.dialog strong{display:block;margin-bottom:4px}.dialog button{display:block;margin:7px 0 0 auto;padding:4px 11px;font-size:13px}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:12px 0;touch-action:none}.controls>div{display:flex;gap:8px}.controls [data-key]{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.controls button{min-width:55px;min-height:48px;font-weight:650;font-size:19px;border:1px solid #aa8d74;outline:1px dashed #c3a78e;outline-offset:-5px}.controls .talk{font-size:15px;min-width:96px}.hint{font-size:12px;line-height:1.5;text-align:center;min-height:34px}.progress{height:5px;border-radius:8px;background:#d8c6b5;overflow:hidden;margin:6px 0}.progress>i{display:block;height:100%;background:#a98c70;width:0%}.foot{display:flex;justify-content:space-between;font-size:11px;opacity:.8}.hidden{display:none!important}@media(max-width:600px){main{padding:7px}.brand{font-size:18px}.sub{font-size:9px}.stat,header button{font-size:12px;padding:5px 8px}.dialog{bottom:5px;font-size:12px;padding:7px 10px}.dialog button{font-size:11px;padding:2px 8px;margin-top:3px}.controls button{min-width:48px;min-height:45px}.controls .talk{min-width:82px}.hint{font-size:11px}} </style></head><body><main><header><div><div class="brand">Baymini · Little Scroll Hunter</div><div class="sub">Holy Grail in silico · версия 0.9.50 · большая пустыня</div></div><div class="stats"><span class="stat">📜 <span id="sc">0</span>/<span id="scTotal">21</span></span><span class="stat">☏ <span id="tc">0</span>/3</span><button id="sound" aria-label="Включить или выключить звук">♫</button><button id="restart" aria-label="Начать заново">↻</button></div></header><div class="stage"><canvas id="game" width="960" height="480" aria-label="Плюшевая пустыня, платформер"></canvas><div class="dialog hidden" id="dialog"><strong id="speaker"></strong><span id="words"></span><button id="close">Дальше</button></div></div><div class="controls"><div><button data-key="left" aria-label="Влево">◀</button><button data-key="right" aria-label="Вправо">▶</button></div><div><button data-key="jump" aria-label="Прыжок">↑</button><button id="talk" class="talk">Balalala!</button></div></div><div class="hint" id="hint" aria-live="polite">Стрелки / A, D — идти; пробел — прыгать; E — говорить. Собери знания и принеси их в библиотеку.</div><div class="progress"><i id="progress"></i></div><div class="foot"><span>Пустыня</span><span>Библиотека HG</span></div></main><script>
+:root{--paper:#eee5db;--ink:#6d5142;--edge:#b99e86;--light:#f8f0e5;--shadow:#b99d85}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif;overscroll-behavior:none}main{max-width:1000px;margin:0 auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}.brand{font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:.02em}.sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stat,button{background:var(--light);border:1px solid var(--edge);border-radius:11px;color:var(--ink);box-shadow:0 2px 0 #c5aa92; padding:8px 13px;font:inherit}.stat{font-weight:600;white-space:nowrap}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active,button.held{transform:translateY(2px);box-shadow:none;background:#dcc6b0}button:focus-visible{outline:2px solid #8e6e52;outline-offset:3px}.stage{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;background:#e8d7c3;box-shadow:0 4px 14px #9a7a5a25}canvas{display:block;width:100%;height:auto;touch-action:none}.dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,520px);padding:12px 15px;background:#faf1e5f5;border:1px solid #a68a73;border-radius:15px;box-shadow:0 5px 15px #674d3926;line-height:1.35;font-size:14px}.dialog strong{display:block;margin-bottom:4px}.dialog button{display:block;margin:7px 0 0 auto;padding:4px 11px;font-size:13px}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:12px 0;touch-action:none}.controls>div{display:flex;gap:8px}.controls [data-key]{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.controls button{min-width:55px;min-height:48px;font-weight:650;font-size:19px;border:1px solid #aa8d74;outline:1px dashed #c3a78e;outline-offset:-5px}.controls .talk{font-size:15px;min-width:96px}.hint{font-size:12px;line-height:1.5;text-align:center;min-height:34px}.progress{height:5px;border-radius:8px;background:#d8c6b5;overflow:hidden;margin:6px 0}.progress>i{display:block;height:100%;background:#a98c70;width:0%}.foot{display:flex;justify-content:space-between;font-size:11px;opacity:.8}.hidden{display:none!important}@media(max-width:600px){main{padding:7px}.brand{font-size:18px}.sub{font-size:9px}.stat,header button{font-size:12px;padding:5px 8px}.dialog{bottom:5px;font-size:12px;padding:7px 10px}.dialog button{font-size:11px;padding:2px 8px;margin-top:3px}.controls button{min-width:48px;min-height:45px}.controls .talk{min-width:82px}.hint{font-size:11px}} </style></head><body><main><header><div><div class="brand">Baymini · Little Scroll Hunter</div><div class="sub">Holy Grail in silico · версия 0.9.51 · большая пустыня</div></div><div class="stats"><span class="stat">📜 <span id="sc">0</span>/<span id="scTotal">21</span></span><span class="stat">☏ <span id="tc">0</span>/3</span><button id="sound" aria-label="Включить или выключить звук">♫</button><button id="restart" aria-label="Начать заново">↻</button></div></header><div class="stage"><canvas id="game" width="960" height="480" aria-label="Плюшевая пустыня, платформер"></canvas><div class="dialog hidden" id="dialog"><strong id="speaker"></strong><span id="words"></span><button id="close">Дальше</button></div></div><div class="controls"><div><button data-key="left" aria-label="Влево">◀</button><button data-key="right" aria-label="Вправо">▶</button></div><div><button data-key="jump" aria-label="Прыжок">↑</button><button id="talk" class="talk">Balalala!</button></div></div><div class="hint" id="hint" aria-live="polite">Стрелки / A, D — идти; пробел — прыгать; E — говорить. Собери знания и принеси их в библиотеку.</div><div class="progress"><i id="progress"></i></div><div class="foot"><span>Пустыня</span><span>Библиотека HG</span></div></main><script>
 (()=>{'use strict';const C=document.getElementById('game'),g=C.getContext('2d'),W=960,H=480,L=14850,el=id=>document.getElementById(id);let scene='desert',seed=731;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TOMB_W=1440,TOMB_FLOOR=434,TOMB_SCALE=.75;
 const PYRAMID_X=7400, TREE_X=10595, LIBRARY_LEFT=L-490, LIBRARY_WIDTH=470, LIBRARY_X=LIBRARY_LEFT+LIBRARY_WIDTH*.30, LIBRARY_TRIGGER=LIBRARY_X;
@@ -90,7 +90,11 @@ function update(dt){clock+=dt;if(paused)return;if(scene==='tomb'){updateMummyAni
 let dir=(keys.right?1:0)-(keys.left?1:0),old=p.x,oldY=p.y,base=ground(old),onGround=p.on&&Math.abs(p.y-base)<5;if(dir)p.face=dir;
 if(p.on)lastGrounded=clock;
 const canJump=p.on||(scene==='tomb'&&clock-lastGrounded<=.11&&trapKnockTime<=0);
-if(jumpRequest&&canJump){if(trapRiding)trapDeparture=trapTime+.14;trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
+if(jumpRequest&&canJump){if(scene==='tomb'){
+ const takeoff=currentPlatform(old,oldY);
+ trapBoarding=!!takeoff&&['tomb-stone-2','tomb-stone-3','tomb-stone-5'].includes(takeoff.id);
+ if(trapRiding){trapDeparture=trapTime+.30;trapBoarding=false;}
+ }trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
 let grade=(ground(old+dir*6)-base)/6,spd=174*(onGround?(grade<-.03?clamp(1+grade*.85,.48,1):clamp(1+grade*.3,1,1.20)):1);if(p.bump>0){p.bump-=dt;spd*=.32}
 let recoil=0;if(scene==='tomb'&&trapKnockTime>0){recoil=trapKnock*Math.min(1,trapKnockTime/.15);trapKnockTime=Math.max(0,trapKnockTime-dt);}let nx=clamp(old+(dir*spd+recoil)*dt,24,limit()-24);
 for(let q of activePeople()){if(q.type==='vulture')continue;let y=ground(q.x),d=q.w*.42+21*(scene==='tomb'?TOMB_SCALE:1),feet=onGround?ground(nx):p.y;let before=Math.abs(old-q.x),after=Math.abs(nx-q.x);if(q.type==='camel'){
@@ -370,8 +374,8 @@ const tombTrapArt=[{"x":384,"y":11,"w":317,"h":129,"src":"data:image/png;base64,
 
 // Fixed ceiling attachment; the complete chain and ball rotate about its ring.
 const trap={x:660,y:25,scale:.190,px:543,py:140,bx:543,by:1218,r:192,amplitude:1.12,period:18};
-let trapTime=0,trapCooldown=0,trapKnock=0,trapKnockTime=0,trapRiding=false,trapDeparture=-Infinity;
-function resetTrap(){trapTime=0;trapCooldown=0;trapKnock=0;trapKnockTime=0;trapRiding=false;trapDeparture=-Infinity;}
+let trapTime=0,trapCooldown=0,trapKnock=0,trapKnockTime=0,trapRiding=false,trapDeparture=-Infinity,trapBoarding=false;
+function resetTrap(){trapTime=0;trapCooldown=0;trapKnock=0;trapKnockTime=0;trapRiding=false;trapDeparture=-Infinity;trapBoarding=false;}
 function trapPose(t=trapTime){const a=trap.amplitude*Math.sin(t*Math.PI*2/trap.period),dx=(trap.bx-trap.px)*trap.scale,dy=(trap.by-trap.py)*trap.scale;return {a,x:trap.x+dx*Math.cos(a)-dy*Math.sin(a),y:trap.y+dx*Math.sin(a)+dy*Math.cos(a),r:trap.r*trap.scale};}
 // Contour sampled from the alpha channel of the actual stone and collar sprite.
 const trapOutline=[[-23,803],[-23,813],[-30,823],[-45,833],[-56,843],[-66,853],[-70,863],[-76,873],[-82,883],[-91,893],[-92,903],[-107,913],[-122,923],[-134,933],[-144,943],[-152,953],[-159,963],[-166,973],[-171,983],[-174,993],[-179,1003],[-182,1013],[-185,1023],[-187,1033],[-189,1043],[-191,1053],[-191,1063],[-191,1073],[-191,1083],[-189,1093],[-188,1103],[-186,1113],[-184,1123],[-181,1133],[-177,1143],[-173,1153],[-167,1163],[-162,1173],[-154,1183],[-147,1193],[-137,1203],[-127,1213],[-115,1223],[-100,1233],[-82,1243],[-56,1253],[-8,1261],[10,1261],[56,1253],[81,1243],[100,1233],[115,1223],[126,1213],[137,1203],[147,1193],[155,1183],[161,1173],[167,1163],[173,1153],[177,1143],[180,1133],[183,1123],[185,1113],[187,1103],[188,1093],[190,1083],[190,1073],[190,1063],[189,1053],[188,1043],[186,1033],[183,1023],[180,1013],[178,1003],[173,993],[170,983],[165,973],[159,963],[152,953],[144,943],[134,933],[123,923],[107,913],[93,903],[93,893],[83,883],[78,873],[71,863],[67,853],[57,843],[46,833],[32,823],[24,813],[25,803]];
@@ -379,9 +383,9 @@ function trapPolygon(b){const c=Math.cos(b.a),sn=Math.sin(b.a);return trapOutlin
 // Landing strip at the base of the metal collar, on the stone itself.
 const trapSeat={y:908,half:90};
 function trapSeatCenter(b){return {x:trap.x-trapSeat.y*Math.sin(b.a)*trap.scale,y:trap.y+trapSeat.y*Math.cos(b.a)*trap.scale};}
-function trapSupportY(x,b){
+function trapSupportY(x,b,pad=0){
  const c=trapSeatCenter(b),u=(x-c.x)/Math.cos(b.a);
- if(Math.abs(u)>trapSeat.half*trap.scale)return null;
+ if(Math.abs(x-c.x)>trapSeat.half*trap.scale*Math.cos(b.a)+pad+1e-6)return null;
  return c.y+u*Math.sin(b.a);
 }
 function carryTrapRider(dt){if(!trapRiding)return;const b=trapPose(),a=trapPose(trapTime-dt),old=trapSeatCenter(a),next=trapSeatCenter(b);const x=next.x+(p.x-old.x)*Math.cos(b.a)/Math.cos(a.a);const top=trapSupportY(x,b);if(!p.on||top===null){trapRiding=false;p.on=false;return;}p.x=x;p.y=top;p.vy=0;}
@@ -391,17 +395,37 @@ function touchesTrap(poly,x,y,r){let inside=false,near=false;for(let i=0,j=poly.
  const u=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1),0,1);
  if((x-ax-u*dx)**2+(y-ay-u*dy)**2<r*r)near=true;
  }return inside||near;}
+// Only jumps launched from the three nearby blocks can use the one-way boarding corridor.
+// A future descending crossing must be reachable with ordinary jump speed and gravity.
+function trapBoardReachable(){
+ if(!trapBoarding||p.on)return false;
+ const dir=(keys.right?1:0)-(keys.left?1:0);
+ const vx=dir*174;
+ for(let t=0;t<=.95;t+=.02){
+  const vy=p.vy+830*t;if(vy<-20)continue;
+  const pose=trapPose(trapTime+t),c=trapSeatCenter(pose),half=trapSeat.half*trap.scale*Math.cos(pose.a)+5;
+  const predictedY=p.y+p.vy*t+415*t*t;
+  // Releasing the direction partway is allowed; reversing direction is not assumed.
+  const lo=Math.min(p.x,p.x+vx*t),hi=Math.max(p.x,p.x+vx*t);
+  if(hi<c.x-half||lo>c.x+half)continue;
+  const x=clamp(c.x,lo,hi),seatY=trapSupportY(x,pose,5);
+  if(seatY!==null&&Math.abs(predictedY-seatY)<=8&&p.y+Math.min(0,p.vy)*Math.min(t,.44)<=c.y+8)return true;
+ }
+ return false;
+}
 function trapHit(oldX=p.x,oldY=p.y,dt=0){
  if(trapRiding||(trapTime<trapDeparture&&p.vy<0))return;
  const prev=trapPose(trapTime-dt),now=trapPose();
- const before=trapSupportY(oldX,prev),top=trapSupportY(p.x,now);
+ const before=trapSupportY(oldX,prev,5),top=trapSupportY(p.x,now,5);
  // Relative crossing of the upper silhouette, not a side impact. Descending only.
- if(top!==null&&p.vy>=0&&oldY<=(before??top)+1.5&&p.y>=top&&p.y-top<18){
-  p.y=top;p.vy=0;p.on=true;trapRiding=true;trapKnockTime=0;trapCooldown=0;lastGrounded=clock;return;
+ if(top!==null&&p.vy>=0&&oldY<=(before??top)+3&&p.y>=top&&p.y-top<18){
+  const c=trapSeatCenter(now),half=trapSeat.half*trap.scale*Math.cos(now.a);
+  p.x=clamp(p.x,c.x-half,c.x+half);p.y=trapSupportY(p.x,now,.01);p.vy=0;p.on=true;trapRiding=true;trapBoarding=false;trapKnockTime=0;trapCooldown=0;lastGrounded=clock;return;
  }
  // A descending rider may pass the decorative collar before reaching the stone seat.
  // Side hits outside this narrow landing strip still use the original contour.
- if(top!==null&&p.vy>=0&&oldY<=(before??top)+1.5&&p.y<top)return;
+ if(top!==null&&p.vy>=0&&oldY<=(before??top)+3&&p.y<top)return;
+ if(p.on)trapBoarding=false;
  if(trapCooldown>0)return;
  let hit=null;
  for(let i=0;i<=4&&!hit;i++){
@@ -413,9 +437,9 @@ function trapHit(oldX=p.x,oldY=p.y,dt=0){
    if(touchesTrap(poly,x+ox*p.face,y+oy,r)){hit={b,x,y};break;}
   }
  }
- if(!hit)return;
+ if(!hit||trapBoardReachable())return;
  const dir=hit.x>=hit.b.x?1:-1;
- trapKnock=dir*240;trapKnockTime=.30;trapCooldown=.38;trapRiding=false;
+ trapKnock=dir*240;trapKnockTime=.30;trapCooldown=.38;trapRiding=false;trapBoarding=false;
  p.vy=-95;p.on=false;p.bump=.22;jumpRequest=false;lastGrounded=-Infinity;startVisualBump();
  notice='Плюх! Маятник качнулся!';noticeUntil=clock+1.6;
 }
