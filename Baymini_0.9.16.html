@@ -772,13 +772,18 @@ let lizState='idle',lizSince=0,lizFace=-1,lizCount=0,lizArmed=true,lizPreview=nu
 // The whole encounter takes place on the existing flat ground (6120..7900).
 const LIZ_MIN=6890,LIZ_MAX=7210,LIZ_FOLLOW_MIN=6650,LIZ_FOLLOW_MAX=7550,LIZ_FLOOR=382,LIZ_LANE=6,LIZ_FOLLOW_GAP=130;
 let lizKnown=false,lizFirstDone=false,lizTarget=LIZ_HOME,lizCarried=null,lizFollowUntil=0,lizLastDirection=0,lizRunning=false,lizCrossDir=0;
+const LIZ_SCARE_TIME=1.20,LIZ_DIG_TIME=1.25,LIZ_HIDDEN_TIME=3.4,LIZ_PEEK_TIME=2.1;
 function lizSet(st){lizState=st;lizSince=clock;}
 function resetLizard(){liz.x=LIZ_HOME;lizFace=-1;lizCount=0;lizArmed=true;lizPreview=null;lizKnown=false;lizFirstDone=false;lizTarget=LIZ_HOME;lizCarried=null;lizFollowUntil=0;lizLastDirection=0;lizRunning=false;lizCrossDir=0;lizSet('idle');}
-function lizLook(){if(Math.abs(p.x-liz.x)>2)lizFace=p.x<liz.x?-1:1;}
-function lizMove(target,speed,dt){const d=target-liz.x;if(Math.abs(d)<.01)return true;lizFace=Math.sign(d);liz.x+=clamp(d,-speed*dt,speed*dt);lizRunning=true;return Math.abs(target-liz.x)<.01;}
+function lizDesiredFace(){return Math.abs(p.x-liz.x)>8?Math.sign(p.x-liz.x):lizFace;}
+// After contact, change facing only out of sight, below the sand.
+function lizOrient(){const desired=lizDesiredFace();if(desired===lizFace)return true;
+ if(!lizKnown&&!lizFirstDone&&Math.abs(p.x-liz.x)>145){lizFace=desired;return true;}
+ lizSet('dig');return false;
+}
+function lizMove(target,speed,dt){const d=target-liz.x;if(Math.abs(d)<.01)return true; if(Math.sign(d)!==lizFace)return false;liz.x+=clamp(d,-speed*dt,speed*dt);lizRunning=true;return Math.abs(target-liz.x)<.01;}
 function lizStartFollow(){lizKnown=true;lizFollowUntil=clock+4.8;lizSet('follow');}
 function lizardContact(q,old,nx,dir,onGround){
- // A stationary/curious lizard never forfeits the first encounter just because the player stops.
  if(lizFirstDone||!onGround||!dir||!['idle','curious','cross'].includes(lizState))return false;
  const gap=39, before=(q.x-old)*dir, after=(q.x-nx)*dir;
  if(before<0||after>gap||after>=before)return false;
@@ -787,12 +792,12 @@ function lizardContact(q,old,nx,dir,onGround){
 function lizStumble(q,dir){
  if(lizFirstDone)return false;
  lizFirstDone=true;lizKnown=true;lizArmed=false;lizCount++;
- // Runs past the approaching hero, in the opposite direction to the approach.
- const flee=-dir;lizFace=flee;lizTarget=flee<0?LIZ_MIN:LIZ_MAX;
+ // Continue in the already visible direction, never mirror during fright or flight.
+ lizTarget=lizFace<0?LIZ_MIN:LIZ_MAX;
  startVisualBump();
  if(!q.contactSeen){q.contactSeen=true;addPapyrus(q.words,'contact',q);}
  const carried=scrolls.find(s=>s.got);
- if(carried&&!q.stole){q.stole=true;carried.got=false;carried.scene='desert';lizCarried=carried;notice='Ящерка украла свиток — догони и верни!';noticeUntil=clock+5;}
+ if(carried&&!q.stole){q.stole=true;carried.got=false;carried.scene='desert';lizCarried=carried;notice='Ящерка украла свиток — догони и верни!';noticeUntil=clock+7;}
  else{notice='Бэймини споткнулся о ящерку!';noticeUntil=clock+2;}
  lizSet('scare');return true;
 }
@@ -803,55 +808,64 @@ function updateLizard(dt){if(scene!=='desert')return;lizRunning=false;
  if(dist>205&&['idle','curious','peek'].includes(lizState))lizArmed=true;
  switch(lizState){
  case 'idle':case 'curious':
-  lizLook();
   if(!lizFirstDone){
+   // The unintroduced lizard waits for the hero, facing the approaching side.
+   if(!lizOrient())break;
    if(dist<145){
     lizKnown=true;
     if(moving&&ahead>0&&dist<=92){lizCrossDir=dir;lizTarget=clamp(p.x-dir*90,LIZ_MIN,LIZ_MAX);lizSet('cross');}
     else if(!moving&&nearGround&&lizState!=='curious')lizSet('curious');
-    // Walking away after a genuine encounter is a peaceful first meeting.
     else if(moving&&behind>95){lizFirstDone=true;lizStartFollow();}
    }else if(lizState==='curious'&&dist>165)lizSet('idle');
   }else if(dist<280&&nearGround){
+   if(!lizOrient())break;
    if(!moving){if(lizState!=='curious')lizSet('curious');}
    else if(behind>=LIZ_FOLLOW_GAP-15)lizStartFollow();
    else if(lizState!=='curious')lizSet('curious');
   }else if(lizState==='curious'&&dist>235)lizSet('idle');
   break;
  case 'cross':{
-  // Swept contact: evaluate the lizard's movement as well as the player's.
   const before=liz.x;
-  if(!moving&&nearGround){lizLook();lizSet('curious');break;}
-  if(moving&&dir!==lizCrossDir&&nearGround){lizLook();lizSet('curious');break;}
+  // Complete the crossing in its original direction even if the hero turns.
+  if(!moving&&nearGround){if(lizOrient())lizSet('curious');break;}
   const reached=lizMove(lizTarget,145,dt),a=(before-p.x)*lizCrossDir,b=(liz.x-p.x)*lizCrossDir;
-  if(moving&&nearGround&&a>=0&&b<=39){if(lizStumble(liz,lizCrossDir)){p.bump=.16;break;}}
+  if(moving&&dir===lizCrossDir&&nearGround&&a>=0&&b<=39){if(lizStumble(liz,lizCrossDir)){p.bump=.16;break;}}
   if(reached||t>1.5){
-   // Only a completed pass, e.g. a jump, unlocks following.
    if((p.x-liz.x)*lizCrossDir>20){lizFirstDone=true;lizKnown=true;lizSet('idle');}
-   else{lizLook();lizSet('curious');}
+   else if(lizOrient())lizSet('curious');
   }break;
  }
- case 'scare':if(t>=.50)lizSet('run');break;
+ case 'scare':if(t>=LIZ_SCARE_TIME)lizSet('run');break;
  case 'run':if(lizMove(lizTarget,155,dt))lizSet('dig');break;
- case 'dig':if(t>=.95){lizDrop();lizSet('hidden');}break;
- case 'hidden':if(t>=1.15){lizLook();lizSet('peek');}break;
+ case 'dig':if(t>=LIZ_DIG_TIME){lizDrop();lizSet('hidden');}break;
+ case 'hidden':
+  if(t>=LIZ_HIDDEN_TIME){lizFace=lizDesiredFace();lizSet('peek');}break;
  case 'peek':
-  lizLook();
-  if(t>2.0&&nearGround&&dist<210){if(moving&&behind>=LIZ_FOLLOW_GAP-15)lizStartFollow();else if(!moving)lizSet('curious');}
-  else if(t>3.5&&dist>235)lizSet('idle');
-  break;
+  // Do not turn the visible head. Duck back below the surface if needed.
+  if(t>=LIZ_PEEK_TIME){
+   if(lizDesiredFace()!==lizFace){lizSet('duck');break;}
+   if(nearGround&&dist<210&&(!moving||behind>=LIZ_FOLLOW_GAP-15)){lizSet('emerge');}
+   else if(t>3.5&&dist>235)lizSet('duck');
+  }break;
+ case 'duck':if(t>=.75)lizSet('hidden');break;
+ case 'emerge':
+  if(t>=.65){
+   if(!lizOrient())break;
+   if(lizFirstDone&&nearGround&&moving&&behind>=LIZ_FOLLOW_GAP-15&&dist<280)lizStartFollow();
+   else lizSet(dist<165?'curious':'idle');
+  }break;
  case 'follow':{
+  if(moving&&dir!==lizFace&&dist<300&&nearGround){lizSet('dig');break;}
   if(!nearGround||dist>300||clock>=lizFollowUntil){lizSet('idle');break;}
-  if(!moving||behind<0){lizLook();lizSet('curious');break;}
+  if(!moving||behind<0){if(lizOrient())lizSet('curious');break;}
   const target=clamp(p.x-dir*LIZ_FOLLOW_GAP,LIZ_FOLLOW_MIN,LIZ_FOLLOW_MAX);
-  // Never run back into the hero just to achieve the follow offset.
-  if(behind>LIZ_FOLLOW_GAP+8&&Math.abs(target-liz.x)>5)lizMove(target,behind>180?225:195,dt);else lizFace=dir;
+  if(behind>LIZ_FOLLOW_GAP+8&&Math.abs(target-liz.x)>5)lizMove(target,behind>180?225:195,dt);
   if((target===LIZ_FOLLOW_MIN||target===LIZ_FOLLOW_MAX)&&dist>230)lizSet('idle');break;
  }
  }
  lizLastDirection=dir;
 }
-function lizardPose(){if(lizPreview)return lizPreview;const t=Math.max(0,clock-lizSince);switch(lizState){case 'hidden':return null;case 'scare':return ['scare',Math.min(2,Math.floor(t/.14))];case 'follow':if(!lizRunning)return ['idle',0];case 'run':case 'cross':return ['run',Math.floor(t/.085)%6];case 'dig':return ['dig',Math.min(4,Math.floor(t/.19))];case 'peek':return ['peek',Math.min(2,Math.floor(t/.45))];case 'curious':return ['curious',Math.min(2,Math.floor(t/.30))];default:{const c=t%3.8;return ['idle',c<2.1?0:c<2.25?1:2];}}}
+function lizardPose(){if(lizPreview)return lizPreview;const t=Math.max(0,clock-lizSince);switch(lizState){case 'hidden':return null;case 'scare':return ['scare',Math.min(2,Math.floor(t/.40))];case 'follow':if(!lizRunning)return ['idle',0];case 'run':case 'cross':return ['run',Math.floor(t/.085)%6];case 'dig':return ['dig',Math.min(4,Math.floor(t/.25))];case 'peek':return ['peek',Math.min(2,Math.floor(t/.55))];case 'duck':return ['peek',Math.max(0,2-Math.floor(t/.25))];case 'emerge':return ['dig',t<.30?1:0];case 'curious':return ['curious',Math.min(2,Math.floor(t/.30))];default:{const c=t%3.8;return ['idle',c<2.1?0:c<2.25?1:2];}}}
 function drawLizard(q,local=false){const pose=lizardPose();if(!pose||!lizardArt.complete||!lizardArt.naturalWidth)return;const [kind,i]=pose,[sx,sy,sw,sh,ax,ay]=lizRects[lizSets[kind][i]];g.save();const lane=Math.max(LIZ_LANE,pyramidLaneDepth(q.x)+LIZ_LANE);if(local)g.translate(0,lane);else g.translate(q.x,LIZ_FLOOR+lane);g.scale(lizFace,1);const shift=kind==='peek'?13:0,k=kind==='run'?LIZ_RUN_SCALE:LIZ_SCALE;g.drawImage(lizardArt,sx,sy,sw,sh,-ax*k+shift,-ay*k,sw*k,sh*k);g.restore();}
 
 function draw(){syncObservatoryDrop();syncMummyMarker();if(scene==='tomb'){g.save();g.translate(-cam,0);tombBackground();drawTombSign();drawTombStones();drawTombProps();drawThothBook();for(let s of scrolls)if(s.scene===scene&&!s.got)scroll(s);for(let q of activePeople())npc(q);if(trapRiding){drawTombTrap();baymini();}else{baymini();drawTombTrap();}tombForeground();g.restore();return}background();g.save();g.translate(-cam,camLift);drawRuins();drawPyramid();tree();drawGrovePlatformExtension();library();drawDecorRocks();drawObservatory();drawClimbPreview();drawBaobabChest();for(let s of scrolls)if(s!==lizCarried&&s.scene===scene&&!s.got)scroll(s);for(let q of activePeople())if(q!==liz)npc(q);drawParrotGuide();baymini();npc(liz);drawBridgeForeground();drawWeeds();drawDecorRocks(false,true);g.restore();g.save();g.translate(0,camLift*1.22);drawNearDune();drawNearRocks();g.restore();if(cam<12){g.fillStyle='#745640';g.font='italic 17px Georgia';g.fillText('Вперёд, за знаниями!',26,52)} }
