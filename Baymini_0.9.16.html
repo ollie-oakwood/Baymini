@@ -1131,4 +1131,49 @@ el('papyrusToggle').addEventListener('click',()=>openPapyrus());el('mummyMarker'
   for(const node of [main,header,controls])observer.observe(node);
   window.addEventListener('resize',fit,{passive:true});
 })();
-</script></body></html>
+</script><script id="baymini-forum-embed">
+(function () {
+  'use strict';
+  if (window.parent === window) return;
+  var allowed = ['https://grail.rusff.me', 'http://grail.rusff.me'];
+  var channel = 'baymini-embed-v1';
+  var main = document.querySelector('main');
+  var parentOrigin = '', token = '', pending = 0, last = -1;
+  function sendHeight() {
+    pending = 0;
+    if (!token || !main) return;
+    var bottom = main.getBoundingClientRect().bottom + window.scrollY;
+    // Include visible footer/papyrus even if their artwork overflows main.
+    Array.prototype.forEach.call(main.children, function (node) {
+      var rect = node.getBoundingClientRect();
+      if (rect.height && getComputedStyle(node).visibility !== 'hidden') {
+        bottom = Math.max(bottom, rect.bottom + window.scrollY);
+      }
+    });
+    var height = Math.max(120, Math.ceil(bottom) + 2);
+    if (height === last) return;
+    last = height;
+    window.parent.postMessage({channel:channel, type:'height', token:token, height:height}, parentOrigin);
+  }
+  function queue() {
+    if (token && !pending) pending = requestAnimationFrame(sendHeight);
+  }
+  window.addEventListener('message', function (event) {
+    var d = event.data;
+    if (event.source !== window.parent || allowed.indexOf(event.origin) < 0 || !d || d.channel !== channel || d.type !== 'init' || typeof d.token !== 'string' || !d.token || d.token.length > 200) return;
+    parentOrigin = event.origin;
+    token = d.token;
+    last = -1;
+    document.body.style.overscrollBehavior = 'auto';
+    queue();
+  });
+  if (typeof ResizeObserver !== 'undefined') {
+    var observer = new ResizeObserver(queue);
+    [main, document.getElementById('papyrusPanel'), document.getElementById('bayminiFooterArt')].forEach(function (node) { if (node) observer.observe(node); });
+  }
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+})();
+</script>
+</body></html>
