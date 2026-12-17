@@ -191,7 +191,7 @@ main > .papyrus-slot:has(#papyrusPanel:not(.hidden)){position:relative;z-index:3
 (()=>{'use strict';const C=document.getElementById('game'),g=C.getContext('2d'),W=960,H=480,L=14850,el=id=>document.getElementById(id);let scene='desert',seed=731;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const TOMB_W=1440,TOMB_FLOOR=434,TOMB_SCALE=.75;
 const PYRAMID_X=7400, TREE_X=10595, LIBRARY_LEFT=L-490, LIBRARY_WIDTH=470, LIBRARY_X=LIBRARY_LEFT+LIBRARY_WIDTH*.30, LIBRARY_TRIGGER=LIBRARY_X;
-const terrain=[[0,382],[480,376],[1040,270],[1650,382],[2500,382],[3060,340],[3520,415],[4120,382],[4650,382],[5350,145],[6120,382],[7900,382],[8550,335],[9200,390],[9800,382],[11000,382],[11240,394],[11510,409],[11820,410],[12070,398],[12200,382],[12900,382],[13550,310],[14200,382],[14585,382],[L,328]];
+const terrain=[[0,382],[480,376],[1040,270],[1650,382],[2500,382],[3060,340],[3520,415],[4120,382],[4650,382],[5350,145],[6120,382],[7900,382],[8550,335],[9200,390],[9800,382],[11000,382],[11600,276],[12200,382],[12900,382],[13550,310],[14200,382],[14585,382],[L,328]];
 function ground(x){if(scene==='tomb')return TOMB_FLOOR;x=clamp(x,0,L);for(let i=1;i<terrain.length;i++){let [b,y]=terrain[i],[a,z]=terrain[i-1];if(x<=b){let u=(x-a)/(b-a);return z+(y-z)*(0.5-0.5*Math.cos(Math.PI*u));}}return 382;}
 const RUIN_LEFT=6115,RUIN_W=370,RUIN_SCALE=RUIN_W/1448,RUIN_BOTTOM=ground(RUIN_LEFT+100)+5,RUIN_TOP=RUIN_BOTTOM-1030*RUIN_SCALE;
 const ruinPlatform={x:RUIN_LEFT+686*RUIN_SCALE,y:RUIN_TOP+810*RUIN_SCALE,w:338*RUIN_SCALE,h:50};
@@ -220,7 +220,7 @@ const columnHigh={id:'column-high',x:COLUMN_X+240*COLUMN_K,w:380*COLUMN_K,y:COLU
 // Fossil: fixed accepted art placement; one-way surface follows skull and spine, not the sail.
 const FOSSIL_X=11280, FOSSIL_W=650, FOSSIL_H=FOSSIL_W*801/1962;
 const FOSSIL_Y=150;let fossilVisualDepth=0;
-const fossilPoints=[[60,247],[82,235],[104,223],[126,213],[150,207],[173,209],[195,217],[217,226],[239,233],[261,236],[283,233],[306,222],[332,210],[360,200],[390,192],[422,186],[454,183],[486,184],[518,188],[550,195],[582,204],[614,214],[646,226],[678,238],[710,248],[738,256],[766,253],[794,261],[822,259],[850,267],[878,266],[906,274],[934,276],[960,278]].map(([x,y])=>[FOSSIL_X+x/980*FOSSIL_W,FOSSIL_Y+y/980*FOSSIL_W]);
+const fossilPoints=[[97,246],[120,229],[145,210],[170,199],[190,187],[210,181],[230,183],[250,189],[275,200],[300,212],[320,211],[345,200],[370,188],[395,176],[420,166],[445,161],[470,160],[495,163],[520,169],[545,176],[570,185],[595,193],[620,203],[645,213],[670,224],[695,234],[720,242],[745,249],[770,253],[795,256],[820,258],[845,259],[870,261],[895,265],[920,271],[938,276]].map(([x,y])=>[FOSSIL_X+x/980*FOSSIL_W,FOSSIL_Y+y/980*FOSSIL_W]);
 const fossilPlatform={id:'fossil-spine',x:fossilPoints[0][0],w:fossilPoints.at(-1)[0]-fossilPoints[0][0],y:fossilPoints[0][1],h:0,grove:true,points:fossilPoints};
 const platforms=[...grovePlatforms,ruinPlatform,columnLow,columnHigh,fossilPlatform];
 function surfaceY(r,x){if(!r.points)return r.y;const pts=r.points;for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const [a,y]=pts[i-1],[b,z]=pts[i];return y+(z-y)*clamp((x-a)/(b-a),0,1);}}return pts.at(-1)[1];}
@@ -300,20 +300,20 @@ function inTalkRange(q,extra=0){return q.scene===scene&&Math.abs(q.x-p.x)<(q===m
 function closest(){return activePeople().filter(q=>canSpeak(q)&&inTalkRange(q)).sort((a,b)=>Math.hypot(a.x-p.x,(a.y??ground(a.x))-p.y)-Math.hypot(b.x-p.x,(b.y??ground(b.x))-p.y))[0]}
 function dialog(name,msg){paused=true;clearInput();el('speaker').textContent=name;el('words').textContent=msg;el('dialog').classList.remove('hidden')}
 function nearDoor(){return scene==='desert'?Math.abs(p.x-PYRAMID_X)<55&&Math.abs(p.y-ground(p.x))<15:p.x<175&&p.y>TOMB_FLOOR-35;}
-function enterDoor(){hidePapyrusNow();resetTrap();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;if(scene==='desert'){scene='tomb';p.x=95;resetMummyAnimation();}else{scene='desert';p.x=PYRAMID_X;}p.y=ground(p.x);p.vy=0;p.on=true;p.bump=0;cam=scene==='tomb'?0:clamp(p.x-W*.36,0,L-W);camLift=0;clearInput();notice=scene==='tomb'?'Склеп мумии: примерка нового фона.':'Снова в пустыне!';noticeUntil=clock+3;}
+function enterDoor(){hidePapyrusNow();resetTrap();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;if(scene==='desert'){scene='tomb';p.x=95;resetMummyAnimation();}else{scene='desert';p.x=PYRAMID_X;}p.y=ground(p.x);p.vy=0;p.on=true;p.fossilRiding=false;p.fossilAir=false;fossilVisualDepth=0;p.bump=0;cam=scene==='tomb'?0:clamp(p.x-W*.36,0,L-W);camLift=0;clearInput();notice=scene==='tomb'?'Склеп мумии: примерка нового фона.':'Снова в пустыне!';noticeUntil=clock+3;}
 function talk(){musicGesture();if(paused){closeDialog();return}if(nearDoor()){enterDoor();return}if(scene==='desert'&&p.x>LIBRARY_TRIGGER){finish();return}let q=closest();visualTalkUntil=clock+.68;voice();const qDist=q?Math.hypot(q.x-p.x,(q.y??ground(q.x))-p.y):1e9;if(inChestRange(8)&&chestDistance()<=qDist+26){if(!baobabChest.opened&&!baobabChest.opening){openBaobabChest();return}if(!starMapArtifact.got&&baobabChest.opened){if(starMapArtifact.rise<1){notice='Каменная карта медленно выплывает из сундука…';noticeUntil=clock+1.4;}else collectStarMap();return}notice='Сундук уже пуст.';noticeUntil=clock+1.5;return}if(!q){notice='Бала-ла-ЛА-ла! Здесь пока некому ответить.';noticeUntil=clock+2;return}if(q===mummy){if(p.x<q.x){markVisit(q,false);startMummySpeech(pickMummy(MUMMY_REFUSALS,'front'),'refusal',true);}else{const line=pickMummyRight();beginMummyReturn(line.text,line.kind,true);}return;}if(q.contactOnly){openPapyrus(q);return;}if(q===camel2){requestSecondCamelSpeech();return;}if(q.type==='camel'&&talked.has('camel')){return;}if(!q.visited){markVisit(q);if(q===vulture)startVultureSpeech();if(q.type==='camel')startCamelSpeech(q);addPapyrus(q.words,'npc',q,true);}else if(unreadFor(q)>0){openPapyrus(q);}else if(queueFor(q).length){selectPapyrus(q);papyrusOpen=true;showPapyrus(papyrusEntries.length-1,true);}}
 function closeDialog(){paused=false;el('dialog').classList.add('hidden');if(won)reset()}
 function finish(){if(won)return;if(scrolls.some(s=>!s.got)){dialog('Библиотека Holy Grail',(()=>{let n=scrolls.filter(s=>!s.got).length;return (n===1?'Ты пропустил свиток! Посмотри внимательнее, где его можно добыть.':'Ты пропустил '+n+' '+(n>=2&&n<=4?'свитка':'свитков')+'! Посмотри внимательнее, где их можно добыть.')})());return;}if(!thothBook.got){dialog('Библиотека Holy Grail','В сокровищнице ещё осталась Книга Тота. Найди её и принеси в библиотеку!');return;}if(talked.size<2){notice='В библиотеке ждут ещё '+(2-talked.size)+' бесед(ы). Можно вернуться!';noticeUntil=clock+3;return}won=true;chime();dialog('Библиотека Holy Grail','С возвращением, Бэймини! Ты принёс '+scrolls.filter(s=>s.got).length+' из '+scrolls.length+' свитков, Книгу Тота и знания собеседников ('+talked.size+'/4). Все находки приняты. ☀');el('close').textContent='Новое путешествие'}
 function steal(q){if(!q.thief||q.stole)return false;let s=scrolls.find(s=>s.got);if(!s)return false;q.stole=true;s.got=false;s.scene=scene;s.x=clamp(q.x+p.face*120,45,limit()-45);s.y=ground(s.x)-30;notice=q.type==='scorpion'?'Дзынь! Скорпион стащил свиток! Он уронил его за собой.':'Ящерка стащила свиток! Подбери его за ней.';noticeUntil=clock+4;return true;}
 function update(dt){clock+=dt;syncMusic(dt);if(paused)return;updateBaobabChest(dt);if(scene==='tomb'){updateMummyAnimation(dt);trapTime+=dt;trapCooldown=Math.max(0,trapCooldown-dt);carryTrapRider(dt);}
-let dir=(keys.right?1:0)-(keys.left?1:0),old=p.x,oldY=p.y,base=ground(old),onGround=p.on&&Math.abs(p.y-base)<5;if(dir)p.face=dir;
+let dir=(keys.right?1:0)-(keys.left?1:0),old=p.x,oldY=p.y,base=ground(old),onGround=p.on&&!p.fossilRiding&&Math.abs(p.y-base)<5;if(dir)p.face=dir;
 if(p.on)lastGrounded=clock;
 const canJump=p.on||(scene==='tomb'&&clock-lastGrounded<=.11&&trapKnockTime<=0);
 if(jumpRequest&&canJump){if(scene==='tomb'){
  const takeoff=currentPlatform(old,oldY);
  trapBoarding=!!takeoff&&['tomb-stone-2','tomb-stone-3','tomb-stone-5'].includes(takeoff.id);
  if(trapRiding){trapDeparture=trapTime+.30;trapBoarding=false;}
- }trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
+ }if(p.fossilRiding){p.fossilRiding=false;p.fossilAir=true;}trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
 let grade=(ground(old+dir*6)-base)/6,spd=174*(onGround?(grade<-.03?clamp(1+grade*.85,.48,1):clamp(1+grade*.3,1,1.20)):1);if(p.bump>0){p.bump-=dt;spd*=.32}
 mummyStopped=false;let recoil=0;if(scene==='tomb'&&trapKnockTime>0){recoil=trapKnock*Math.min(1,trapKnockTime/.15);trapKnockTime=Math.max(0,trapKnockTime-dt);}let nx=clamp(old+(dir*spd+recoil)*dt,24,limit()-24);
 for(let q of activePeople()){if(q.type==='vulture')continue;if(q.type==='scorpion'){if(scorpions.includes(q)&&scContact(q,old,nx,dir,onGround)){nx=old;p.bump=.2;}else if(!q.scSpent&&onGround&&dir&&['prepare','strike'].includes(q.scState)&&Math.abs(nx-q.x)<52&&Math.abs(nx-q.x)<Math.abs(old-q.x)){nx=old;}continue;}if(q.type==='lizard'){if(lizardContact(q,old,nx,dir,onGround)){nx=old;p.bump=.16;}continue;}let y=ground(q.x),d=q.w*.42+21*(scene==='tomb'?TOMB_SCALE:1),feet=onGround?ground(nx):p.y;let before=Math.abs(old-q.x),after=Math.abs(nx-q.x);if(q.type==='camel'){
@@ -332,20 +332,24 @@ if(dir&&actualDistance>.001){
  // On an ascent, short steps get quicker even while translation slows.
  visualStride+=uphill>0?Math.max(actualDistance*.085*1.1,174*.085*1.1*dt*(1+.24*uphill)):actualDistance*.085*1.1;
 }
-if(scene==='tomb'&&trapRiding&&p.on){const top=trapSupportY(nx,trapPose());if(top!==null){p.y=top;p.vy=0;}else{trapRiding=false;p.on=false;p.vy=0;}}else if(p.on&&onGround){p.y=ground(nx)}else{
+if(scene==='tomb'&&trapRiding&&p.on){const top=trapSupportY(nx,trapPose());if(top!==null){p.y=top;p.vy=0;}else{trapRiding=false;p.on=false;p.vy=0;}}else if(scene==='desert'&&p.on&&p.fossilRiding&&platformContains(fossilPlatform,nx)){
+ // A continuous independent support, even where the drawn hill is higher than a bone.
+ p.y=surfaceY(fossilPlatform,nx);p.vy=0;
+}else if(scene==='desert'&&p.on&&p.fossilRiding){p.fossilRiding=false;p.fossilAir=true;p.on=false;p.vy=0;
+}else if(p.on&&onGround){p.y=ground(nx);p.fossilAir=false;}else{
  // Follow curved surfaces when walking, including joins with adjacent platforms.
  const previous=p.on?currentPlatform(old,oldY):null;
  let follow=null;
  if(previous){for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(Math.abs(y-oldY)<=12&&(follow===null||Math.abs(y-oldY)<Math.abs(follow-oldY)))follow=y;}}
  if(follow!==null){p.y=follow;p.vy=0;p.on=true;}
- else{p.vy+=830*dt;p.y+=p.vy*dt;p.on=false;let land=ground(nx);for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(oldY<=y+4&&p.y>=y&&p.vy>=0)land=Math.min(land,y);}if(p.vy>=0&&p.y>=land){p.y=land;p.vy=0;p.on=true;}}
+ else{p.vy+=830*dt;p.y+=p.vy*dt;p.on=false;let land=ground(nx),landingPlatform=null;for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(oldY<=y+4&&p.y>=y&&p.vy>=0&&(y<=land||(r===fossilPlatform&&p.fossilAir))){land=y;landingPlatform=r;}}if(p.vy>=0&&p.y>=land){p.y=land;p.vy=0;p.on=true;p.fossilRiding=scene==='desert'&&landingPlatform===fossilPlatform;p.fossilAir=false;}}
 }
 if(scene==='tomb'){trapHit(old,oldY,dt);updateMummyStory(old);mummyMurmur();}
 const terrainContact=scene==='desert'&&p.on&&Math.abs(p.y-ground(p.x))<5;
-const fossilRise=scene==='desert'?Math.max(0,ground(p.x)-p.y):0;const fossilOn=p.on&&fossilRise>=5&&currentPlatform(p.x,p.y)===fossilPlatform;const fossilTarget=fossilOn?0:fossilLaneDepth(p.x)*(1-smoothDepth(fossilRise/36));fossilVisualDepth+=(fossilTarget-fossilVisualDepth)*(1-Math.exp(-dt*12));if(scene!=='desert'||Math.abs(fossilVisualDepth)<.05)fossilVisualDepth=0;
+const fossilRise=scene==='desert'?Math.max(0,ground(p.x)-p.y):0;const fossilTarget=p.fossilRiding||p.fossilAir?0:fossilLaneDepth(p.x)*(1-smoothDepth(fossilRise/36));fossilVisualDepth=p.fossilRiding||p.fossilAir?0:fossilVisualDepth+(fossilTarget-fossilVisualDepth)*(1-Math.exp(-dt*22));if(scene!=='desert'||Math.abs(fossilVisualDepth)<.05)fossilVisualDepth=0;
 const slopeNow=terrainContact?(ground(p.x+12)-ground(p.x-12))/24:0;
 visualTilt=terrainContact?visualTilt+(clamp(-slopeNow*.25,-.13,.13)-visualTilt)*Math.min(1,dt*12):0;
-for(let s of scrolls){if(s!==lizCarried&&s.scene===scene&&!s.got&&Math.hypot(s.x-p.x,s.y-(p.y-26))<37&&(!s.onPedestal||p.y<=pedestalTop.y+8)&&(!s.onFossil||s.x!==s.home.x||s.y!==s.home.y||p.y<=surfaceY(fossilPlatform,s.x)+8)&&(!s.onColumn||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-columnHigh.y)<4&&p.x>=columnHigh.x-2&&p.x<=columnHigh.x+columnHigh.w+2))&&(!s.onRuins||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-ruinPlatform.y)<4&&p.x>=ruinPlatform.x-2&&p.x<=ruinPlatform.x+ruinPlatform.w+2))){s.got=true;chime();updateHUD()}}
+for(let s of scrolls){if(s!==lizCarried&&s.scene===scene&&!s.got&&Math.hypot(s.x-p.x,s.y-(p.y-26))<37&&(!s.onPedestal||p.y<=pedestalTop.y+8)&&(!s.onFossil||s.x!==s.home.x||s.y!==s.home.y||((p.fossilRiding||!p.on)&&p.y<=surfaceY(fossilPlatform,s.x)+8))&&(!s.onColumn||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-columnHigh.y)<4&&p.x>=columnHigh.x-2&&p.x<=columnHigh.x+columnHigh.w+2))&&(!s.onRuins||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-ruinPlatform.y)<4&&p.x>=ruinPlatform.x-2&&p.x<=ruinPlatform.x+ruinPlatform.w+2))){s.got=true;chime();updateHUD()}}
 if(scene==='tomb'&&!thothBook.got&&p.y<=pedestalTop.y+8&&Math.abs(p.x-thothBook.x)<48&&Math.abs(p.y-26-bookY())<68){thothBook.got=true;chime();notice='Найдена Книга Тота!';noticeUntil=clock+4;updateHUD();}
 if(scene==='desert'&&p.x>LIBRARY_TRIGGER){if(!atLibrary){atLibrary=true;finish()}}else atLibrary=false;
 cam+=(clamp(p.x-W*.36,0,limit()-W)-cam)*Math.min(1,dt*7);
@@ -365,7 +369,7 @@ let visualTalkUntil=0,visualLandUntil=0,visualWasAir=false,visualBumpStart=-Infi
 let visualStride=0,visualTilt=0;
 const footContacts={idle:[[98,188],[138,186]],blink:[[101,187],[137,184]],walk0:[[99,188],[138,185]],walk1:[[101.5,186],[137,186]],walk2:[[88,184],[151,175]],walk3:[[84,181],[150,181]],walk4:[[101,184],[136,181]],walk5:[[88,181],[146,178]],land:[[95,187],[140.5,183]],bump:[[91.5,187],[143,184]],bumpRecoil:[[101.5,188],[149,181]],talk1:[[95,188],[146,184]],talk2:[[94,187],[148,183]],talk3:[[97,187],[149,183]]};
 function surfacePose(k,h,anchor){
- if(scene!=='desert'||!p.on||Math.abs(p.y-ground(p.x))>=5)return {angle:0,depth:0,clip:false};
+ if(scene!=='desert'||!p.on||p.fossilRiding||fossilVisualDepth>1||Math.abs(p.y-ground(p.x))>=5)return {angle:0,depth:0,clip:false};
  const slope=(ground(p.x+12)-ground(p.x-12))/24;
  const weight=clamp(Math.abs(slope)/.20,0,1);
  if(weight<.02)return {angle:0,depth:0,clip:false};
@@ -729,9 +733,19 @@ function pyramidLaneDepth(x){return scene==='desert'?25*smoothDepth((x-(PYRAMID_
 function parrotLaneDepth(x){return scene==='desert'?24*smoothDepth((110-Math.abs(x-PARROT_GUIDE_X))/78):0;}
 // Render-only foreground lane around the column ruins; collision surfaces stay exact.
 function columnLaneDepth(x){return scene==='desert'?35*smoothDepth((x-(COLUMN_X-85))/85)*smoothDepth(((COLUMN_X+1448*COLUMN_K+85)-x)/85):0;}
-function fossilLaneDepth(x){return scene==='desert'?75*smoothDepth((x-(FOSSIL_X-70))/200)*smoothDepth(((FOSSIL_X+FOSSIL_W+65)-x)/240):0;}
-function playerDepthOffset(){
+// Separate foreground footpath: absolute screen-space foot height follows the lower
+// edge of the fossil art, leaving space for the scattered bones and plants.
+const fossilSandPath=[[-125,null],[-35,345],[40,365],[115,377],[190,385],[265,389],[350,394],[435,407],[505,407],[590,400],[680,386],[765,367],[850,344],[930,323],[990,323],[1100,null]];
+function fossilLaneDepth(x){
  if(scene!=='desert')return 0;
+ const u=(x-FOSSIL_X)*980/FOSSIL_W;
+ if(u<=fossilSandPath[0][0]||u>=fossilSandPath.at(-1)[0])return 0;
+ const depthAt=([a,b])=>b===null?0:Math.max(0,FOSSIL_Y+b*FOSSIL_W/980-ground(FOSSIL_X+a*FOSSIL_W/980));
+ for(let i=1;i<fossilSandPath.length;i++){const a=fossilSandPath[i-1],b=fossilSandPath[i];if(u<=b[0]){const t=smoothDepth((u-a[0])/(b[0]-a[0]));return depthAt(a)+(depthAt(b)-depthAt(a))*t;}}
+ return 0;
+}
+function playerDepthOffset(){
+ if(scene!=='desert'||p.fossilRiding||p.fossilAir)return 0;
  // Ground contact has priority over nearby one-way surfaces.
  if(p.on&&Math.abs(p.y-ground(p.x))>=5&&currentPlatform(p.x,p.y))return 0;
  // A shallow foreground walking lane in front of the grove roots. Fade out as the player climbs.
