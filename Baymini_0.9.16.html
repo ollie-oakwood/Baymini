@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Baymini · Little Scroll Hunter</title><style>
-:root{--paper:#eee5db;--ink:#6d5142;--edge:#b99e86;--light:#f8f0e5;--shadow:#b99d85}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif;overscroll-behavior:none}main{max-width:1000px;margin:0 auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:.02em}.sub{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stat,button{background:var(--light);border:1px solid var(--edge);border-radius:11px;color:var(--ink);box-shadow:0 2px 0 #c5aa92; padding:8px 13px;font:inherit}.stat{font-weight:700;font-size:20px;line-height:1;white-space:nowrap}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active,button.held{transform:translateY(2px);box-shadow:none;background:#dcc6b0}button:focus-visible{outline:2px solid #8e6e52;outline-offset:3px}.stage{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;background:#e8d7c3;box-shadow:0 4px 14px #9a7a5a25}canvas{display:block;width:100%;height:auto;touch-action:none}.dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,520px);padding:12px 15px;background:#faf1e5f5;border:1px solid #a68a73;border-radius:15px;box-shadow:0 5px 15px #674d3926;line-height:1.35;font-size:14px}.dialog strong{display:block;margin-bottom:4px}.dialog button{display:block;margin:7px 0 0 auto;padding:4px 11px;font-size:13px}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:4px 0 10px;touch-action:none}.controls>div{display:flex;gap:8px}.controls [data-key]{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.controls button{min-width:55px;min-height:48px;font-weight:650;font-size:19px;border:1px solid #aa8d74;outline:1px dashed #c3a78e;outline-offset:-5px}.controls .talk{font-size:15px;min-width:96px}.hint{font-size:12px;line-height:1.5;text-align:center;min-height:34px}.progress{height:5px;border-radius:8px;background:#d8c6b5;overflow:hidden;margin:6px 0}.progress>i{display:block;height:100%;background:#a98c70;width:0%}.foot{display:flex;justify-content:space-between;font-size:11px;opacity:.8}.hidden{display:none!important}
+:root{--paper:#ebe2d8;--ink:#6d5142;--edge:#b99e86;--light:#f8f0e5;--shadow:#b99d85}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px system-ui,sans-serif;overscroll-behavior:none}main{max-width:1000px;margin:0 auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:.02em}.sub{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.stat,button{background:var(--light);border:1px solid var(--edge);border-radius:11px;color:var(--ink);box-shadow:0 2px 0 #c5aa92; padding:8px 13px;font:inherit}.stat{font-weight:700;font-size:20px;line-height:1;white-space:nowrap}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:active,button.held{transform:translateY(2px);box-shadow:none;background:#dcc6b0}button:focus-visible{outline:2px solid #8e6e52;outline-offset:3px}.stage{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;background:#e8d7c3;box-shadow:0 4px 14px #9a7a5a25}canvas{display:block;width:100%;height:auto;touch-action:none}.dialog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,520px);padding:12px 15px;background:#faf1e5f5;border:1px solid #a68a73;border-radius:15px;box-shadow:0 5px 15px #674d3926;line-height:1.35;font-size:14px}.dialog strong{display:block;margin-bottom:4px}.dialog button{display:block;margin:7px 0 0 auto;padding:4px 11px;font-size:13px}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:4px 0 10px;touch-action:none}.controls>div{display:flex;gap:8px}.controls [data-key]{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.controls button{min-width:55px;min-height:48px;font-weight:650;font-size:19px;border:1px solid #aa8d74;outline:1px dashed #c3a78e;outline-offset:-5px}.controls .talk{font-size:15px;min-width:96px}.hint{font-size:12px;line-height:1.5;text-align:center;min-height:34px}.progress{height:5px;border-radius:8px;background:#d8c6b5;overflow:hidden;margin:6px 0}.progress>i{display:block;height:100%;background:#a98c70;width:0%}.foot{display:flex;justify-content:space-between;font-size:11px;opacity:.8}.hidden{display:none!important}
 header{position:relative;left:-5px;}
 @media(max-width:600px){header{left:-4px;}main{padding:7px}.brand{font-size:20px}.sub{font-size:10px}.stat{font-size:15px;padding:6px 9px}header button{font-size:13px;padding:6px 9px}.dialog{bottom:5px;font-size:12px;padding:7px 10px}.dialog button{font-size:11px;padding:2px 8px;margin-top:3px}.stage-frame{margin:4px 0 8px}.controls{margin:-1px 0 6px}.controls button{min-width:48px;min-height:45px}.controls .talk{min-width:82px}.hint{font-size:11px}} 
 .route-progress{margin:0 0 9px}.route-progress .progress{margin:0 0 4px}.route-progress .foot{opacity:.85}
@@ -219,7 +219,7 @@ const columnLow={id:'column-low',x:COLUMN_X+500*COLUMN_K,w:450*COLUMN_K,y:COLUMN
 const columnHigh={id:'column-high',x:COLUMN_X+240*COLUMN_K,w:380*COLUMN_K,y:COLUMN_TOP+190*COLUMN_K,h:0,grove:true};
 // Fossil: fixed accepted art placement; one-way surface follows skull and spine, not the sail.
 const FOSSIL_X=11280, FOSSIL_W=650, FOSSIL_H=FOSSIL_W*801/1962;
-const FOSSIL_Y=150;let fossilVisualDepth=0;
+const FOSSIL_Y=150;
 const fossilPoints=[[97,246],[120,229],[145,210],[170,199],[190,187],[210,181],[230,183],[250,189],[275,200],[300,212],[320,211],[345,200],[370,188],[395,176],[420,166],[445,161],[470,160],[495,163],[520,169],[545,176],[570,185],[595,193],[620,203],[645,213],[670,224],[695,234],[720,242],[745,249],[770,253],[795,256],[820,258],[845,259],[870,261],[895,265],[920,271],[938,276]].map(([x,y])=>[FOSSIL_X+x/980*FOSSIL_W,FOSSIL_Y+y/980*FOSSIL_W]);
 const fossilPlatform={id:'fossil-spine',x:fossilPoints[0][0],w:fossilPoints.at(-1)[0]-fossilPoints[0][0],y:fossilPoints[0][1],h:0,grove:true,points:fossilPoints};
 const platforms=[...grovePlatforms,ruinPlatform,columnLow,columnHigh,fossilPlatform];
@@ -288,7 +288,7 @@ function drawWeeds(){for(const w of weeds){if(!w.active)continue;const a=weedArt
  let cy=Infinity;for(const [u,v] of a.hull){const dx=h*(u*ca-v*sa),dy=h*(u*sa+v*ca);cy=Math.min(cy,ground(w.x+dx)+groveLaneDepth(w.x+dx)-dy);}
  g.save();g.translate(w.x,cy+1-w.lift);g.rotate(w.angle);g.drawImage(im,-ww/2,-h/2,ww,h);g.restore();
  }}
-function reset(){fossilVisualDepth=0;resetCamels();resetVulture();resetParrotGuide();resetLizard();resetScorpions();resetTrap();resetWeeds();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;visualTalkUntil=0;visualLandUntil=0;visualWasAir=false;scene='desert';atLibrary=false;mummyNextMurmur=clock+10;resetMummyAnimation();resetPapyrus();for(const q of people){q.stole=false;q.camelContact=false;q.visited=false;q.contactSeen=false;}p={x:85,y:ground(85),vy:0,face:1,on:true,walk:0,bump:0};cam=0;camLift=0;talked=new Set;scrolls.forEach(s=>{Object.assign(s,s.home);s.got=false;delete s.lizardDrop});thothBook.got=false;resetBaobabChest();paused=false;won=false;clearInput();notice='';noticeUntil=0;el('dialog').classList.add('hidden');el('close').textContent='Дальше';updateHUD();}function updateHUD(){el('sc').textContent=scrolls.filter(s=>s.got).length;el('scTotal').textContent=scrolls.length;el('tc').textContent=talked.size;el('artifactCount').textContent=(thothBook.got?1:0)+(starMapArtifact.got?1:0);el('progress').style.width=(clamp((scene==='tomb'?PYRAMID_X:p.x)/L,0,1)*100)+'%';}
+function reset(){resetCamels();resetVulture();resetParrotGuide();resetLizard();resetScorpions();resetTrap();resetWeeds();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;visualTalkUntil=0;visualLandUntil=0;visualWasAir=false;scene='desert';atLibrary=false;mummyNextMurmur=clock+10;resetMummyAnimation();resetPapyrus();for(const q of people){q.stole=false;q.camelContact=false;q.visited=false;q.contactSeen=false;}p={x:85,y:ground(85),vy:0,face:1,on:true,walk:0,bump:0};cam=0;camLift=0;talked=new Set;scrolls.forEach(s=>{Object.assign(s,s.home);s.got=false;delete s.lizardDrop});thothBook.got=false;resetBaobabChest();paused=false;won=false;clearInput();notice='';noticeUntil=0;el('dialog').classList.add('hidden');el('close').textContent='Дальше';updateHUD();}function updateHUD(){el('sc').textContent=scrolls.filter(s=>s.got).length;el('scTotal').textContent=scrolls.length;el('tc').textContent=talked.size;el('artifactCount').textContent=(thothBook.got?1:0)+(starMapArtifact.got?1:0);el('progress').style.width=(clamp((scene==='tomb'?PYRAMID_X:p.x)/L,0,1)*100)+'%';}
 const music=new Audio('voskhozhdenie-v-nevedomoe-1-c1a40e.mp3');music.loop=true;music.preload='none';music.volume=.015;let musicAllowed=false,musicGain=null,musicPending=false,musicFailed=false,musicLevel=0,mummyNextMurmur=0;
 function musicGesture(){if(muted)return;const a=ac();if(a)musicAllowed=true;}
 function syncMusic(dt){musicLevel=0;if(!music.paused)music.pause();if(musicGain)musicGain.gain.value=0;music.volume=.015;}
@@ -300,7 +300,7 @@ function inTalkRange(q,extra=0){return q.scene===scene&&Math.abs(q.x-p.x)<(q===m
 function closest(){return activePeople().filter(q=>canSpeak(q)&&inTalkRange(q)).sort((a,b)=>Math.hypot(a.x-p.x,(a.y??ground(a.x))-p.y)-Math.hypot(b.x-p.x,(b.y??ground(b.x))-p.y))[0]}
 function dialog(name,msg){paused=true;clearInput();el('speaker').textContent=name;el('words').textContent=msg;el('dialog').classList.remove('hidden')}
 function nearDoor(){return scene==='desert'?Math.abs(p.x-PYRAMID_X)<55&&Math.abs(p.y-ground(p.x))<15:p.x<175&&p.y>TOMB_FLOOR-35;}
-function enterDoor(){hidePapyrusNow();resetTrap();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;if(scene==='desert'){scene='tomb';p.x=95;resetMummyAnimation();}else{scene='desert';p.x=PYRAMID_X;}p.y=ground(p.x);p.vy=0;p.on=true;p.fossilRiding=false;p.fossilAir=false;fossilVisualDepth=0;p.bump=0;cam=scene==='tomb'?0:clamp(p.x-W*.36,0,L-W);camLift=0;clearInput();notice=scene==='tomb'?'Склеп мумии: примерка нового фона.':'Снова в пустыне!';noticeUntil=clock+3;}
+function enterDoor(){hidePapyrusNow();resetTrap();visualStride=0;visualTilt=0;visualBumpStart=-Infinity;if(scene==='desert'){scene='tomb';p.x=95;resetMummyAnimation();}else{scene='desert';p.x=PYRAMID_X;}p.y=ground(p.x);p.vy=0;p.on=true;p.fossilRiding=false;p.fossilAir=false;p.bump=0;cam=scene==='tomb'?0:clamp(p.x-W*.36,0,L-W);camLift=0;clearInput();notice=scene==='tomb'?'Склеп мумии: примерка нового фона.':'Снова в пустыне!';noticeUntil=clock+3;}
 function talk(){musicGesture();if(paused){closeDialog();return}if(nearDoor()){enterDoor();return}if(scene==='desert'&&p.x>LIBRARY_TRIGGER){finish();return}let q=closest();visualTalkUntil=clock+.68;voice();const qDist=q?Math.hypot(q.x-p.x,(q.y??ground(q.x))-p.y):1e9;if(inChestRange(8)&&chestDistance()<=qDist+26){if(!baobabChest.opened&&!baobabChest.opening){openBaobabChest();return}if(!starMapArtifact.got&&baobabChest.opened){if(starMapArtifact.rise<1){notice='Каменная карта медленно выплывает из сундука…';noticeUntil=clock+1.4;}else collectStarMap();return}notice='Сундук уже пуст.';noticeUntil=clock+1.5;return}if(!q){notice='Бала-ла-ЛА-ла! Здесь пока некому ответить.';noticeUntil=clock+2;return}if(q===mummy){if(p.x<q.x){markVisit(q,false);startMummySpeech(pickMummy(MUMMY_REFUSALS,'front'),'refusal',true);}else{const line=pickMummyRight();beginMummyReturn(line.text,line.kind,true);}return;}if(q.contactOnly){openPapyrus(q);return;}if(q===camel2){requestSecondCamelSpeech();return;}if(q.type==='camel'&&talked.has('camel')){return;}if(!q.visited){markVisit(q);if(q===vulture)startVultureSpeech();if(q.type==='camel')startCamelSpeech(q);addPapyrus(q.words,'npc',q,true);}else if(unreadFor(q)>0){openPapyrus(q);}else if(queueFor(q).length){selectPapyrus(q);papyrusOpen=true;showPapyrus(papyrusEntries.length-1,true);}}
 function closeDialog(){paused=false;el('dialog').classList.add('hidden');if(won)reset()}
 function finish(){if(won)return;if(scrolls.some(s=>!s.got)){dialog('Библиотека Holy Grail',(()=>{let n=scrolls.filter(s=>!s.got).length;return (n===1?'Ты пропустил свиток! Посмотри внимательнее, где его можно добыть.':'Ты пропустил '+n+' '+(n>=2&&n<=4?'свитка':'свитков')+'! Посмотри внимательнее, где их можно добыть.')})());return;}if(!thothBook.got){dialog('Библиотека Holy Grail','В сокровищнице ещё осталась Книга Тота. Найди её и принеси в библиотеку!');return;}if(talked.size<2){notice='В библиотеке ждут ещё '+(2-talked.size)+' бесед(ы). Можно вернуться!';noticeUntil=clock+3;return}won=true;chime();dialog('Библиотека Holy Grail','С возвращением, Бэймини! Ты принёс '+scrolls.filter(s=>s.got).length+' из '+scrolls.length+' свитков, Книгу Тота и знания собеседников ('+talked.size+'/4). Все находки приняты. ☀');el('close').textContent='Новое путешествие'}
@@ -313,7 +313,7 @@ if(jumpRequest&&canJump){if(scene==='tomb'){
  const takeoff=currentPlatform(old,oldY);
  trapBoarding=!!takeoff&&['tomb-stone-2','tomb-stone-3','tomb-stone-5'].includes(takeoff.id);
  if(trapRiding){trapDeparture=trapTime+.30;trapBoarding=false;}
- }if(p.fossilRiding){p.fossilRiding=false;p.fossilAir=true;}trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
+ }if(scene==='desert'&&onGround){p.y+=groundLaneDepth(old);oldY=p.y;}if(p.fossilRiding){p.fossilRiding=false;p.fossilAir=true;}trapRiding=false;p.vy=-365;p.on=false;onGround=false;jumpRequest=false;lastGrounded=-Infinity}else if(scene!=='tomb'||(clock>=jumpExpires&&!jumpHeld()))jumpRequest=false;
 let grade=(ground(old+dir*6)-base)/6,spd=174*(onGround?(grade<-.03?clamp(1+grade*.85,.48,1):clamp(1+grade*.3,1,1.20)):1);if(p.bump>0){p.bump-=dt;spd*=.32}
 mummyStopped=false;let recoil=0;if(scene==='tomb'&&trapKnockTime>0){recoil=trapKnock*Math.min(1,trapKnockTime/.15);trapKnockTime=Math.max(0,trapKnockTime-dt);}let nx=clamp(old+(dir*spd+recoil)*dt,24,limit()-24);
 for(let q of activePeople()){if(q.type==='vulture')continue;if(q.type==='scorpion'){if(scorpions.includes(q)&&scContact(q,old,nx,dir,onGround)){nx=old;p.bump=.2;}else if(!q.scSpent&&onGround&&dir&&['prepare','strike'].includes(q.scState)&&Math.abs(nx-q.x)<52&&Math.abs(nx-q.x)<Math.abs(old-q.x)){nx=old;}continue;}if(q.type==='lizard'){if(lizardContact(q,old,nx,dir,onGround)){nx=old;p.bump=.16;}continue;}let y=ground(q.x),d=q.w*.42+21*(scene==='tomb'?TOMB_SCALE:1),feet=onGround?ground(nx):p.y;let before=Math.abs(old-q.x),after=Math.abs(nx-q.x);if(q.type==='camel'){
@@ -342,11 +342,10 @@ if(scene==='tomb'&&trapRiding&&p.on){const top=trapSupportY(nx,trapPose());if(to
  let follow=null;
  if(previous){for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(Math.abs(y-oldY)<=12&&(follow===null||Math.abs(y-oldY)<Math.abs(follow-oldY)))follow=y;}}
  if(follow!==null){p.y=follow;p.vy=0;p.on=true;}
- else{p.vy+=830*dt;p.y+=p.vy*dt;p.on=false;let land=ground(nx),landingPlatform=null;for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(oldY<=y+4&&p.y>=y&&p.vy>=0&&(y<=land||(r===fossilPlatform&&p.fossilAir))){land=y;landingPlatform=r;}}if(p.vy>=0&&p.y>=land){p.y=land;p.vy=0;p.on=true;p.fossilRiding=scene==='desert'&&landingPlatform===fossilPlatform;p.fossilAir=false;}}
+ else{p.vy+=830*dt;p.y+=p.vy*dt;p.on=false;let land=ground(nx)+groundLaneDepth(nx),landingPlatform=null;for(const r of activePlatforms()){if(!platformContains(r,nx))continue;const y=surfaceY(r,nx);if(oldY<=y+4&&p.y>=y&&p.vy>=0&&y<=land){land=y;landingPlatform=r;}}if(p.vy>=0&&p.y>=land){p.y=landingPlatform?land:ground(nx);p.vy=0;p.on=true;p.fossilRiding=scene==='desert'&&landingPlatform===fossilPlatform;p.fossilAir=false;}}
 }
 if(scene==='tomb'){trapHit(old,oldY,dt);updateMummyStory(old);mummyMurmur();}
 const terrainContact=scene==='desert'&&p.on&&Math.abs(p.y-ground(p.x))<5;
-const fossilRise=scene==='desert'?Math.max(0,ground(p.x)-p.y):0;const fossilTarget=p.fossilRiding||p.fossilAir?0:fossilLaneDepth(p.x)*(1-smoothDepth(fossilRise/36));fossilVisualDepth=p.fossilRiding||p.fossilAir?0:fossilVisualDepth+(fossilTarget-fossilVisualDepth)*(1-Math.exp(-dt*22));if(scene!=='desert'||Math.abs(fossilVisualDepth)<.05)fossilVisualDepth=0;
 const slopeNow=terrainContact?(ground(p.x+12)-ground(p.x-12))/24:0;
 visualTilt=terrainContact?visualTilt+(clamp(-slopeNow*.25,-.13,.13)-visualTilt)*Math.min(1,dt*12):0;
 for(let s of scrolls){if(s!==lizCarried&&s.scene===scene&&!s.got&&Math.hypot(s.x-p.x,s.y-(p.y-26))<37&&(!s.onPedestal||p.y<=pedestalTop.y+8)&&(!s.onFossil||s.x!==s.home.x||s.y!==s.home.y||((p.fossilRiding||!p.on)&&p.y<=surfaceY(fossilPlatform,s.x)+8))&&(!s.onColumn||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-columnHigh.y)<4&&p.x>=columnHigh.x-2&&p.x<=columnHigh.x+columnHigh.w+2))&&(!s.onRuins||s.x!==s.home.x||s.y!==s.home.y||(p.on&&Math.abs(p.y-ruinPlatform.y)<4&&p.x>=ruinPlatform.x-2&&p.x<=ruinPlatform.x+ruinPlatform.w+2))){s.got=true;chime();updateHUD()}}
@@ -369,7 +368,7 @@ let visualTalkUntil=0,visualLandUntil=0,visualWasAir=false,visualBumpStart=-Infi
 let visualStride=0,visualTilt=0;
 const footContacts={idle:[[98,188],[138,186]],blink:[[101,187],[137,184]],walk0:[[99,188],[138,185]],walk1:[[101.5,186],[137,186]],walk2:[[88,184],[151,175]],walk3:[[84,181],[150,181]],walk4:[[101,184],[136,181]],walk5:[[88,181],[146,178]],land:[[95,187],[140.5,183]],bump:[[91.5,187],[143,184]],bumpRecoil:[[101.5,188],[149,181]],talk1:[[95,188],[146,184]],talk2:[[94,187],[148,183]],talk3:[[97,187],[149,183]]};
 function surfacePose(k,h,anchor){
- if(scene!=='desert'||!p.on||p.fossilRiding||fossilVisualDepth>1||Math.abs(p.y-ground(p.x))>=5)return {angle:0,depth:0,clip:false};
+ if(scene!=='desert'||!p.on||p.fossilRiding||playerDepthOffset()>1||Math.abs(p.y-ground(p.x))>=5)return {angle:0,depth:0,clip:false};
  const slope=(ground(p.x+12)-ground(p.x-12))/24;
  const weight=clamp(Math.abs(slope)/.20,0,1);
  if(weight<.02)return {angle:0,depth:0,clip:false};
@@ -744,32 +743,24 @@ function fossilLaneDepth(x){
  for(let i=1;i<fossilSandPath.length;i++){const a=fossilSandPath[i-1],b=fossilSandPath[i];if(u<=b[0]){const t=smoothDepth((u-a[0])/(b[0]-a[0]));return depthAt(a)+(depthAt(b)-depthAt(a))*t;}}
  return 0;
 }
-function playerDepthOffset(){
- if(scene!=='desert'||p.fossilRiding||p.fossilAir)return 0;
- // Ground contact has priority over nearby one-way surfaces.
- if(p.on&&Math.abs(p.y-ground(p.x))>=5&&currentPlatform(p.x,p.y))return 0;
- // A shallow foreground walking lane in front of the grove roots. Fade out as the player climbs.
- const rise=Math.max(0,ground(p.x)-p.y);
- const groveDepth=groveLaneDepth(p.x)*(1-smoothDepth(rise/65));
- const pyramidDepth=pyramidLaneDepth(p.x)*(1-smoothDepth(rise/65));
- const parrotDepth=parrotLaneDepth(p.x)*(1-smoothDepth(rise/65));
- const columnDepth=columnLaneDepth(p.x)*(1-smoothDepth(rise/48));
- const fossilDepth=fossilVisualDepth;
- if(!p.on||rise>=5)return Math.max(groveDepth,pyramidDepth,parrotDepth,columnDepth,fossilDepth);
- let best=Math.max(groveDepth,pyramidDepth,parrotDepth,columnDepth,fossilDepth);
- for(const q of scorpions)if(q.scSpent&&Math.abs(ground(p.x)-ground(q.x))<26)best=Math.max(best,14*smoothDepth((83-Math.abs(p.x-q.x))/65));
+// The foreground footpath has a real takeoff and landing height. While on sand,
+// p.y remains the terrain reference for the existing NPC and door logic. In the
+// air p.y is the actual foot coordinate; never add a second rendering offset.
+function groundLaneDepth(x){
+ if(scene!=='desert')return 0;
+ let best=Math.max(groveLaneDepth(x),pyramidLaneDepth(x),parrotLaneDepth(x),columnLaneDepth(x),fossilLaneDepth(x));
+ for(const q of scorpions)if(q.scSpent&&Math.abs(ground(x)-ground(q.x))<26)best=Math.max(best,14*smoothDepth((83-Math.abs(x-q.x))/65));
  for(const q of activePeople()){
   if(q.type!=='camel')continue;
-  const dx=Math.abs(p.x-q.x);
-  const reach=(q.w||82)*.9+74;
-  if(dx>reach)continue;
-  const sameBand=Math.abs(ground(p.x)-ground(q.x))<26;
-  if(!sameBand)continue;
-  const t=1-dx/reach;
-  const eased=t*t*(3-2*t);
-  best=Math.max(best,16*eased);
+  const dx=Math.abs(x-q.x),reach=(q.w||82)*.9+74;
+  if(dx>reach||Math.abs(ground(x)-ground(q.x))>=26)continue;
+  best=Math.max(best,16*smoothDepth(1-dx/reach));
  }
  return best;
+}
+function playerDepthOffset(){
+ if(scene!=='desert'||!p.on||p.fossilRiding||Math.abs(p.y-ground(p.x))>=5)return 0;
+ return groundLaneDepth(p.x);
 }
 function drawDecorRocks(back=false,front=false){
  for(const r of decorRocks.slice().sort((a,b)=>a.d-b.d)){
